@@ -1,4 +1,7 @@
-h1. Job labels
+# Naming conventions
+
+# Manifests
+## Labels
 All job labels should use lower-case [reverse domain name notation](https://en.wikipedia.org/wiki/Reverse_domain_name_notation).
 For example, use 'org.freebsd.nginx' to describe a job for running the NGINX daemon.
 
