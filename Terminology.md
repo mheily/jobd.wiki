@@ -94,6 +94,19 @@ A *service manager* is a command that allows you to manage [services](#service).
 1. Starting a service named 'bar' immediately: `launchadm foo start`
 1. Stopping a service named 'baz' immediately: `launchadm foo stop`
 
+<a name="system-manager">
+**System Manager**
+</a>
+
+A *system manager* is the first process that is created when the system is booted. It is responsible for critical tasks like:
+* mounting the root filesystem
+* entering single-user mode
+* starting the serial console and pseudo-terminals.
+
+A classic example of a system manager is the [init(8)](https://www.freebsd.org/cgi/man.cgi?query=init&apropos=0&sektion=0&manpath=FreeBSD+10.3-RELEASE&arch=default&format=html) program. 
+
+Relaunchd is **not** a system manager, and relies on your operating system vendor to provide the software that boots the computer into a usable state.
+
 <a name="scheduler">
 **Job scheduler**
 </a>
