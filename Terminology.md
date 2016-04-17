@@ -73,10 +73,11 @@ Where possible, resources are created on-demand when the job is scheduled to run
 **Service**
 </a>
 
-A *service* is a special type of job that:
-* runs as a background daemon
-* can be scheduled to run when the computer boots
-* offers traditional "run control" commands, such as
+A *service* is a type of job that normally:
+* runs as a background daemon.
+* is launched when the computer boots.
+* runs for the entire time the computer is powered on.
+* allows the administrator to execute traditional "run control" commands, such as
   * start
   * stop
   * restart
