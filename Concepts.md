@@ -10,7 +10,9 @@
 
 Relaunchd schedules [jobs](terminology#job) to run on a single computer. Each jobs is described in a dedicated [manifest](terminology#manifest). Manifests express [resource dependencies](terminology#resources) and environment settings. Relaunchd configures the execution environment, and resolves resource dependencies.
 
-Relaunchd can run alongside an existing [service manager](terminology#service-manager), such as rc(8) or systemd. It also implements its own service manager, which could someday be used to replace the native system manager of your favorite operating system.
+Relaunchd can run alongside an existing [service manager](terminology#service-manager), such as rc(8) or systemd. It also implements its own service manager, which could someday be used to replace the native service manager of your favorite operating system.
+
+Unlike the original launchd project, Relaunchd is *not* a [system manager](terminology#system-manager); it does not replace PID #1 or manage the early part of the boot process.
 
 # Diagrams
 ```
