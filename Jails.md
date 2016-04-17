@@ -7,6 +7,7 @@ This page describes keys within a [manifest](terminology#manifest) that pertain 
 * Jail scope, i.e. keys within a 'Jail' dictionary
 * CreateDataset scope -- keys to create a ZFS dataset for the jail
 * NetworkInterface scope -- keys for creating network interfaces
+* MountFilesystem scope -- keys for mounting filesystems into the jail
 
 ### Global scope
 
@@ -41,6 +42,17 @@ The following keys are defined with the scope of a top-level **NetworkInterface*
 | AddToBridge | String | none | (Optional) Name of the bridge to add the interface to after it is created. |
 | Description | String | none | (Optional) A user-visible description to assign to the interface. |
 
+### MountFilesystem scope
+
+The following keys are defined with the scope of a top-level **MountFilesystem** key that is a dictionary.
+
+| Key        | Datatype | Default | Description    |
+| ------------- |:-------------:|-----|------|
+| Device | string | none | TODO |
+| MountPoint | string | none | TODO |
+| Type | string | none | TODO |
+| Options | string | none | TODO |
+
 ### Jail scope
 
 The following keys are defined with the scope of a top-level **Jail** key that is a dictionary.
@@ -73,6 +85,14 @@ The following is an example of a manifest that constructs a jail to run a "hello
   "Instance": "0",
   "Description": "automatically created by launchd(8) for the hello-world jail",
 },
+"MountFilesystem": [
+    {
+    "Device": "/tmp/hello-world",
+    "MountPoint": "/jails/hello_world/tmp",
+    "Type": "nullfs",
+    "Options": "rw,noexec,nosuid",
+    },
+  ],
 "Jail": {
   "Hostname": "hello-world",
   },
