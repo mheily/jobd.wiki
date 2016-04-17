@@ -112,12 +112,15 @@ Depending on the settings in the [manifest](#manifest), jobs may be launched imm
 <a name="on-demand">
 **On-Demand Scheduling**
 </a>
+
 [Jobs](#job) may be scheduled to run "on-demand" based on one or more conditions, such as:
+
 * periodic interval timers
 * calendar scheduling, like cron(8)
 * incoming socket connections
 * IPC calls
 * files being created within a spool directory
+
 <a name="transient">
 **Transient Jobs**
 </a>
