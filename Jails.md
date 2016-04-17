@@ -1,10 +1,11 @@
 # Jails
 
 ## Manifest support
-This page describes keys within a [manifest](terminology#manifest) that pertain to FreeBSD jails. The keys can be at one of two scopes:
+This page describes keys within a [manifest](terminology#manifest) that pertain to FreeBSD jails. The keys can be at one of the following scopes:
 
 * Global, i.e. top-level keys
 * Jail scope, i.e. keys within a 'Jail' dictionary
+* CreateDataset scope -- keys to create a ZFS dataset for the jail
 
 ### Global scope
 
@@ -14,6 +15,20 @@ The following keys are defined at top-scope within the manifest:
 | ------------- |:-------------:|:-----:|------|
 | Transient     | Boolean | False | If true, the jail will be destroyed when the job is terminated |
 | ChrootDirectory   | Pathname | none | If the Jail key is present, the value of ChrootDirectory is used for the root directory of the jail.  |
+| ChrootPopulate | Array of pathnames | none | The chroot for the jail will be populated by extracting files from a list of pathnames. The tar(1) command is used to extract files. The ordering of pathnames in the array is important, and will be preserved when extracting files. This allows you to extract the FreeBSD "base.txz", and then extract additional files over-top of the base system. |
+
+### CreateDataset scope
+
+The following keys are defined with the scope of a top-level **CreateDataset** key that is a dictionary.
+
+| Key        | Datatype | Default | Description    |
+| ------------- |:-------------:|-----|------|
+| Pool | String | none | The pool to create the dataset within |
+| Name | String | none | The name of the dataset, including any parents |
+| Origin | String | none | If this field is non-empty, the dataset will be cloned from an origin. The origin dataset must already exist. |
+| Quota | String | none | The quota to be applied to the dataset; see zfs(8) for the syntax |
+
+
 
 ### Jail scope
 
@@ -29,7 +44,18 @@ The following is an example of a manifest that constructs a jail to run a "hello
 ```
 {
 "Label": "hello.world",
-"ChrootDirectory": "/jail/hello_world",
+"ProgramArguments": [ "/bin/echo", "Hello world!" ],
+"StandardOutPath": "/tmp/hello.log",
+"ChrootDirectory": "/jails/hello_world",
+"ChrootPopulate": [
+  "/var/tmp/base.txz",
+  "/var/tmp/my_custom_files.tar.gz",
+],
+"CreateDataset": {
+  "Pool": "zroot",
+  "Name": "jails/hello_world",
+  "Quota": "20G",
+}
 "Jail": {
   "Hostname": "hello-world",
   },
