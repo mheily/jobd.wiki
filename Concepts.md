@@ -19,6 +19,8 @@ Relaunchd can run alongside an existing [service manager](terminology#service-ma
 Unlike the original launchd project, Relaunchd is *not* a [system manager](terminology#system-manager); it does not replace PID #1 or manage the early part of the boot process.
 
 # Diagrams
+
+## System components (not including launchcfg or launchctl):
 ```
 +-----------------------------+
 |                             |
@@ -39,3 +41,22 @@ Unlike the original launchd project, Relaunchd is *not* a [system manager](termi
 |                             |
 +-----------------------------+
 ```
+## Job lifecycle
+```
++-------------+     +-------------+     +-------------+   +-------------+   +-------------+
+|             |     |             |     |             |   |             |   |             |
+|   Load      +----->  Acquire    +----->   Launch    +--->  Release    +--->   Unload    |
+|             |     |  Resources  |     |             |   |  Resources  |   |             |
++-------------+     +------+------+     +------+------+   +-------------+   +-------------+
+                           ^                   |
+                           |                   |
+                           |                   |
+                           |                   |
+                           |            +------v------+
+                           |            |             |
+                           +------------+   Supervise |
+                                        |             |
+                                        +-------------+
+
+```
+The above diagrams were created with [ASCIIFlow Infinity](http://asciiflow.com/).
