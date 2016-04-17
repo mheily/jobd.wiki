@@ -6,6 +6,7 @@ This page describes keys within a [manifest](terminology#manifest) that pertain 
 * Global, i.e. top-level keys
 * Jail scope, i.e. keys within a 'Jail' dictionary
 * CreateDataset scope -- keys to create a ZFS dataset for the jail
+* NetworkInterface scope -- keys for creating network interfaces
 
 ### Global scope
 
@@ -28,7 +29,16 @@ The following keys are defined with the scope of a top-level **CreateDataset** k
 | Origin | String | none | If this field is non-empty, the dataset will be cloned from an origin. The origin dataset must already exist. |
 | Quota | String | none | The quota to be applied to the dataset; see zfs(8) for the syntax |
 
+### NetworkInterface scope
 
+The following keys are defined with the scope of a top-level **NetworkInterface** key that is a dictionary.
+
+| Key        | Datatype | Default | Description    |
+| ------------- |:-------------:|-----|------|
+| Driver | String | none | The type of interface to create. Examples: tap, epair, lo |
+| Instance | Integer | automatically determined based on the next available instance number | (Optional) The instance number of the interface. This usually starts with zero and increments. |
+| AddToBridge | String | none | (Optional) Name of the bridge to add the interface to after it is created. |
+| Description | String | none | (Optional) A user-visible description to assign to the interface. |
 
 ### Jail scope
 
@@ -55,7 +65,13 @@ The following is an example of a manifest that constructs a jail to run a "hello
   "Pool": "zroot",
   "Name": "jails/hello_world",
   "Quota": "20G",
-}
+},
+"NetworkInterface": {
+  "AddToBridge": "br0",
+  "Driver": "epair",
+  "Instance": "0",
+  "Description": "automatically created by launchd(8) for the hello-world jail",
+},
 "Jail": {
   "Hostname": "hello-world",
   },
