@@ -2,5 +2,5 @@
 
 New to relaunchd? Please check out the following introduction pages:
 
-* Learn about the [terminology](terminology) so you can understand the rest of the documentation;
+* Learn about the [terminology](terminology) that Relaunchd uses
 * Look over the [key concepts](concepts) of Relaunchd, to get a feel for what it is trying to do 
