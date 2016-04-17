@@ -1,0 +1,11 @@
+# Concepts
+
+---
+
+**NOTE** Please read the [terminology](terminology) section of the Wiki first, to understand the meaning of the specific terms used below.
+
+---
+
+Relaunchd schedules [jobs](terminology#job) to run on a single computer. Each jobs is described in a dedicated [manifest](terminology#manifest). Manifests express [resource dependencies](terminology#resources) and environment settings. Relaunchd configures the execution environment, and resolves resource dependencies.
+
+Relaunchd can run alongside an existing [service manager](terminology#service-manager), such as rc(8) or systemd. A service can be thought of as a persistent job that runs as a daemon and has an interface for run control. 
