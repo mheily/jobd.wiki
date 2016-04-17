@@ -60,6 +60,7 @@ The following keys are defined with the scope of a top-level **Jail** key that i
 | Key        | Datatype | Default | Description    |
 | ------------- |:-------------:|-----|------|
 | Hostname | String | Shortened version of the [label](terminology#label) | The hostname of the jail |
+| Name | String | Shortened version of the [label](terminology#label) | The name of the jail |
 
 ## Example
 
