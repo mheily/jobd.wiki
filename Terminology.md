@@ -22,6 +22,11 @@ When this job runs, it will write the words "Hello world!" to a file named */tmp
 
 The *program* is the argument vector that is passed to [execve(2)](https://www.freebsd.org/cgi/man.cgi?query=execve&apropos=0&sektion=0&manpath=FreeBSD+10.3-RELEASE&arch=default&format=html) when a job is launched. Jobs may also define hook scripts that run immediately before or after the program is executed.
 
+Example:
+```
+["/bin/echo", "Hello world!"]
+```
+
 <a name="job">
 **Job**
 </a>
@@ -77,12 +82,12 @@ A *service* is a special type of job that:
   * enable
   * disable
 
-
 <a name="service-manager">
 **Service Manager**
 </a>
 
 A *service manager* is a command that allows you to manage [services](#service). The launchadm(8) command is a service manager that controls services that run under launchd(8). Examples of using a service manager include:
+
 1. Enabling a service named 'foo' to start at boot: `launchadm foo enable`
 1. Starting a service named 'bar' immediately: `launchadm foo start`
 1. Stopping a service named 'baz' immediately: `launchadm foo stop`
@@ -91,16 +96,18 @@ A *service manager* is a command that allows you to manage [services](#service).
 **Job scheduler**
 </a>
 
-A job scheduler manages the lifecycle of one or more [jobs](#job). The job lifecycle includes:
+A job scheduler manages the lifecycle of one or more [jobs](#job). The job lifecycle covers the following things:
+
 1. Loading the job into memory, i.e. parsing the manifest
 1. Checking the dependencies to determine when the job can be executed
 1. Acquiring resources when the job is ready to run
 1. Forking a child process and executing the job's program
 1. Waiting for the child process to exit
 1. Restarting the child process automatically, if the manifest requires it
-1. Maintaining a historical record of the exit status of the job.
+1. Maintaining a historical record of the exit status of the job, if desired
+1. Unloading the job from memory
 
-Depending on the settings in the [manifest](#manifest), jobs may be launched immediately, or on-demand when specific conditions are met.
+Depending on the settings in the [manifest](#manifest), jobs may be launched immediately, or [on-demand](#on-demand) when specific conditions are met.
 
 <a name="on-demand">
 **On-Demand Scheduling**
