@@ -1,8 +1,10 @@
 # Terms
 
+<a name="manifest">
 **Manifest**
+</a>
 
-A manifest is a document that contains all of the information about a (job)[#job].
+A manifest is a document that contains all of the information about a [job](#job).
 
 <a name="job">
 **Job**
@@ -13,6 +15,8 @@ A job is a set of one or more of the following:
 * Context 
 * Resource requirements
 * Dependencies
+
+All of the properties of a job are described in the [job manifest](#manifest).
 
 **Execution Context**
 
