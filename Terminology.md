@@ -52,6 +52,31 @@ Resources are a generic term for things to be acquired on behalf of the [job](#j
 
 Where possible, resources are created on-demand when the job is scheduled to run. If the manifests designates the job as [transient](#transient), it's resources will be destroyed when the job terminates; otherwise, the resources will be re-used the next time the job runs.
 
+<a name="service">
+**Service**
+</a>
+
+A *service* is a special type of job that:
+* runs as a background daemon
+* can be scheduled to run when the computer boots
+* offers traditional "run control" commands, such as
+  * start
+  * stop
+  * restart
+  * reload
+  * enable
+  * disable
+
+
+<a name="service-manager">
+**Service Manager**
+</a>
+
+A *service manager* is a command that allows you to manage [services](#service). The launchadm(8) command is a service manager that controls services that run under launchd(8). Examples of using a service manager include:
+1. Enabling a service named 'foo' to start at boot: `launchadm foo enable`
+1. Starting a service named 'bar' immediately: `launchadm foo start`
+1. Stopping a service named 'baz' immediately: `launchadm foo stop`
+
 <a name="scheduler">
 **Job scheduler**
 </a>
