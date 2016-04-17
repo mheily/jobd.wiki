@@ -63,12 +63,13 @@ The following keys are defined with the scope of a top-level **Jail** key that i
 
 ## Example
 
-The following is an example of a manifest that constructs a jail to run a "hello world" process.
+The following is an example of a manifest that constructs a jail to run a "hello world" process. When the process exits, the jail will be destroyed. The process output will be saved under /tmp/hello-world/hello.log.
 ```
 {
 "Label": "hello.world",
 "ProgramArguments": [ "/bin/echo", "Hello world!" ],
 "StandardOutPath": "/tmp/hello.log",
+"Transient": true,
 "ChrootDirectory": "/jails/hello_world",
 "ChrootPopulate": [
   "/var/tmp/base.txz",
