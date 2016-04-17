@@ -6,6 +6,30 @@
 
 ---
 
+# Overview
+
 Relaunchd schedules [jobs](terminology#job) to run on a single computer. Each jobs is described in a dedicated [manifest](terminology#manifest). Manifests express [resource dependencies](terminology#resources) and environment settings. Relaunchd configures the execution environment, and resolves resource dependencies.
 
 Relaunchd can run alongside an existing [service manager](terminology#service-manager), such as rc(8) or systemd. A service can be thought of as a persistent job that runs as a daemon and has an interface for run control. 
+
+# Diagrams
+```
++-----------------------------+
+|                             |
+|        launchadm(8)         |
+|      Service Manager        |
+|                             |
+|                             |
++--------------+--------------+
+               |
+               |
+               |
+               |
++--------------v--------------+
+|                             |
+|          launchd(8)         |
+|        Job Scheduler        |
+|                             |
+|                             |
++-----------------------------+
+```
