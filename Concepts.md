@@ -6,6 +6,10 @@
 
 ---
 
+# Synopsis
+
+Relaunchd is a job scheduler.
+
 # Overview
 
 Relaunchd schedules [jobs](terminology#job) to run on a single computer. Each job is defined in a dedicated [manifest](terminology#manifest). Manifests describe the program to be executed, along with [resource dependencies](terminology#resources) and environment settings. When the job is ready to be started, Relaunchd configures the execution environment, and resolves resource dependencies.
