@@ -4,7 +4,17 @@
 **Manifest**
 </a>
 
-A manifest is a document that contains all of the information about a [job](#job).
+A manifest is a document that contains all of the information about a [job](#job). Typically, manifests are written in [JSON](http://json.org/) format, but other formats are also allowed.
+
+Here is a simple "hello world" manifest for a job:
+```
+{
+    "Label": "hello.world",
+    "ProgramArguments": ["/bin/echo", "Hello world!"],
+    "StandardOutPath": "/tmp/job.log",
+}
+```
+When this job runs, it will write the words "Hello world!" to a file named */tmp/job.log*
 
 <a name="program">
 **Program**
