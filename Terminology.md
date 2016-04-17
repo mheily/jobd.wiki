@@ -1,4 +1,6 @@
-# Concepts and Terminology
+# Terminology
+
+The following terms have specific meanings within Relaunchd.
 
 <a name="manifest">
 **Manifest**
