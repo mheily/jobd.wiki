@@ -15,6 +15,7 @@ The following keys are defined at top-scope within the manifest:
 | Key        | Datatype | Default | Description    |
 | ------------- |:-------------:|:-----:|------|
 | Transient     | Boolean | False | If true, the jail will be destroyed when the job is terminated |
+| Packages | List of strings | none | Packages to be installed in the jail via pkg(8) |
 | ChrootDirectory   | Pathname | none | If the Jail key is present, the value of ChrootDirectory is used for the root directory of the jail.  |
 | ChrootPopulate | Array of pathnames | none | The chroot for the jail will be populated by extracting files from a list of pathnames. The tar(1) command is used to extract files. The ordering of pathnames in the array is important, and will be preserved when extracting files. This allows you to extract the FreeBSD "base.txz", and then extract additional files over-top of the base system. |
 
