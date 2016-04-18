@@ -33,7 +33,7 @@ Example:
 **Label**
 </a>
 
-A *label* uniquely identifies each job that runs under launchd(8). Labels are written using [reverse domain name](https://en.wikipedia.org/wiki/Reverse_domain_name_notation). The label for each job is specified in the job's [manifest](#manifest).
+A *label* uniquely identifies each job that runs under launchd(8). Labels are written using [reverse domain name notation](https://en.wikipedia.org/wiki/Reverse_domain_name_notation). The label for each job is specified in the job's [manifest](#manifest).
 
 <a name="job">
 **Job**
