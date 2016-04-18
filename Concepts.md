@@ -49,8 +49,8 @@ Unlike the original launchd project, Relaunchd is *not* a [system manager](termi
 |             |     |  Resources  |     |             |   |  Resources  |   |             |
 +-------------+     +------+------+     +------+------+   +-------------+   +-------------+
                            ^                   |
-                           |                   |
-                           |                   |
+                           |                   | 
+                           | restart the job   | monitor the job
                            |                   |
                            |            +------v------+
                            |            |             |
