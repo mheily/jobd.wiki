@@ -53,6 +53,31 @@ Example:
 ["/bin/echo", "Hello world!"]
 ```
 
+<a name="property">
+**Property**
+</a>
+
+A manifest may contain one or more *properties* of the job. A property is a simple key/value pair of strings. These properties may be substituted as variables in various places throughout the manifest, and may be retrieved or set by the *launchcfg(1)* command.
+
+Here is a simple "hello world" manifest for a job that exposes a greeting property:
+```
+{
+    "Label": "hello.world",
+    "ProgramArguments": ["/bin/echo", "${greeting}"],
+    "DefaultProperties": {
+         "greeting": "Hello world!",
+    },
+    "StandardOutPath": "/tmp/hello.log",
+}
+```
+When this job runs, it will write the words "Hello world!" to a file named */tmp/hello.log*
+
+Here is an example of changing the property:
+```
+launchcfg hello.world set greeting="Hey everybody!"
+```
+The next time the job runs, it would use the new value of $greeting.
+
 <a name="label">
 **Label**
 </a>
