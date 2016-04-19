@@ -40,6 +40,8 @@ This method can be invoked by *launchadm(8)* like this:
 ```
 The effect of running the above command is that the "status" method will be invoked and displayed on standard output.
 
+For more detail about methods, see the [functional spec](/mheily/relaunchd/wiki/Functional-Specification#methods).
+
 <a name="program">
 **Program**
 </a>
