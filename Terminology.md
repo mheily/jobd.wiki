@@ -66,6 +66,7 @@ A job is a set of one or more of the following:
 * The [execution context](#context),
 * [Resources](#resources) to be acquired or created when the job runs,
 * [Dependencies](#dependencies) that must be satisfied before the job can run.
+* [Methods](#method) that provide a public interface for manipulating the job.
 
 All of the properties of a job are described in the [job manifest](#manifest).
 
