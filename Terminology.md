@@ -18,6 +18,28 @@ Here is a simple "hello world" manifest for a job:
 ```
 When this job runs, it will write the words "Hello world!" to a file named */tmp/job.log*
 
+<a name="method">
+**Method**
+</a>
+
+Jobs can define *methods* in their manifests. A method is a public API for the job, and can be thought of in similar terms to methods in object-oriented programs. 
+
+Here is a simple manifest for a job that runs a daemon and offers a "refresh" method to reload the configuration file:
+```
+{
+    "Label": "com.example.daemon_with_method",
+    "ProgramArguments": ["/usr/local/sbin/my-daemon"],
+    "Methods": {
+        "status": "/bin/sh -c /usr/local/libexec/my-daemon-status",
+    },
+}
+```
+This method can be invoked by *launchadm(8)* like this:
+```
+# launchadm daemon_with_method status
+```
+The effect of running the above command is that the "status" method will be invoked and displayed on standard output.
+
 <a name="program">
 **Program**
 </a>
