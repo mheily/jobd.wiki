@@ -26,6 +26,14 @@ This page tries to capture some ideas for how various components of launchd will
 
 ## Conditions
 
+Conditions can be used for:
+* dependency ordering between jobs
+* starting and stopping jobs based on an "enable" property being changed
+* running things during the initial system boot
+* running things prior to power events (halt or sleep)
+* running things during system shutdown
+* restarting a service automatically as long as certain conditions hold (e.g. the network is up)
+
 1. Jobs may specify *conditions* that affect when the job is started or stopped.
 1. A condition takes the form of:
  ```
