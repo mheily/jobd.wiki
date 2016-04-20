@@ -20,6 +20,9 @@ Unlike the original launchd project, Relaunchd is *not* a [system manager](termi
 
 # Diagrams
 
+Elements of a job:
+![Job elements](https://raw.githubusercontent.com/mheily/relaunchd/master/doc/concept-job.svg)
+
 ## System components (not including launchcfg or launchctl):
 ```
 +-----------------------------+
