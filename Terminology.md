@@ -84,7 +84,7 @@ The next time the job runs, it would use the new value of $greeting.
 
 A *label* uniquely identifies each job that runs under launchd(8). Labels are written using [reverse domain name notation](https://en.wikipedia.org/wiki/Reverse_domain_name_notation). The label for each job is specified in the job's [manifest](#manifest).
 
-For more about labels, see the [specification](../Functional-Specification).
+For more about labels, see the [specification](../wiki/Functional-Specification#labels).
 
 <a name="job">
 **Job**
