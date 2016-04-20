@@ -27,7 +27,7 @@ Jobs can define *methods* in their manifests. A method is a public API for the j
 Here is a simple manifest for a job that runs a daemon and offers a "refresh" method to reload the configuration file:
 ```
 {
-    "Label": "com.example.daemon_with_method",
+    "Label": "com.example.my-daemon",
     "ProgramArguments": ["/usr/local/sbin/my-daemon"],
     "Methods": {
         "status": "/bin/sh -c /usr/local/libexec/my-daemon-status",
@@ -36,11 +36,11 @@ Here is a simple manifest for a job that runs a daemon and offers a "refresh" me
 ```
 This method can be invoked by *launchadm(8)* like this:
 ```
-# launchadm daemon_with_method status
+# launchadm my-daemon status
 ```
 The effect of running the above command is that the "status" method will be invoked and displayed on standard output.
 
-For more detail about methods, see the [functional spec](/mheily/relaunchd/wiki/Functional-Specification#methods).
+For more detail about methods, see the [specification](../wiki/Functional-Specification#methods).
 
 <a name="program">
 **Program**
