@@ -36,3 +36,13 @@ This page tries to capture some ideas for how various components of launchd will
 ```
 foo == "bar" && baz != "bam"
 ```
+
+## Labels
+
+1. Labels are specified using Reverse Domain Notation.
+1. Valid characters in a label are dots, dashes, underscores, percent sign, and alphanumerics.
+1. Invalid characters may be specified by converting them to UTF-8 and using [percent-encoding](https://en.wikipedia.org/wiki/Percent-encoding).
+1. Valid labels must conform to the following Ruby-compatible regular expression: ```/\A[A-Za-z0-9][A-Za-z0-9%_.-]+\z/
+1. The shortname of a label is everything after the final dot. 
+1. In command line tools (but not manifests), jobs may be referred to via a shortname. If multiple shortnames match, the command will fail and print a message asking the user to resolve the ambiguity.
+1. 
