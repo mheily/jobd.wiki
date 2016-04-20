@@ -84,6 +84,8 @@ The next time the job runs, it would use the new value of $greeting.
 
 A *label* uniquely identifies each job that runs under launchd(8). Labels are written using [reverse domain name notation](https://en.wikipedia.org/wiki/Reverse_domain_name_notation). The label for each job is specified in the job's [manifest](#manifest).
 
+The command line tools allow you to use the shortened form of a label, as long as there are no other jobs with identical shortnames. For example, a job with the RDN of *com.example.foo" could be specified as simply "foo" as long as no other jobs have the same shortname.
+
 <a name="job">
 **Job**
 </a>
